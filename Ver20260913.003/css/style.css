@@ -1,14 +1,14 @@
 :root {
-  --bg: #1c1b1a;
-  --panel: #262422;
-  --panel-2: #2f2c29;
-  --text: #f2ede7;
-  --text-dim: #b8b0a6;
-  --accent: #ff7a30;
-  --accent-dim: #7a3c17;
-  --border: #3a3632;
-  --chip-off: #33302c;
-  --chip-on: #ff7a30;
+  --bg: #ffffff;
+  --panel: #ffffff;
+  --panel-2: #f6f6f6;
+  --text: #222222;
+  --text-dim: #666666;
+  --accent: #e8590c;
+  --accent-dim: #ffd8b8;
+  --border: #e5e5e5;
+  --chip-off: #f3f3f3;
+  --chip-on: #ff8a3d;
 }
 
 * { box-sizing: border-box; }
@@ -59,7 +59,7 @@ body {
 .toggle-btn.active {
   background: var(--accent);
   border-color: var(--accent);
-  color: #1c1b1a;
+  color: #2b1a0e;
   font-weight: 600;
 }
 
@@ -220,7 +220,7 @@ main {
 .chip.active {
   background: var(--chip-on);
   border-color: var(--chip-on);
-  color: #1c1b1a;
+  color: #2b1a0e;
   font-weight: 600;
 }
 
@@ -297,6 +297,7 @@ main {
 }
 
 .recipe-card {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
   background: var(--panel);
   border: 1px solid var(--border);
   border-radius: 14px;
@@ -377,7 +378,7 @@ main {
   border-radius: 999px;
   font-size: 0.72rem;
   font-weight: 700;
-  color: #1c1b1a;
+  color: #2b1a0e;
 }
 
 
@@ -391,7 +392,7 @@ main {
 .overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.6);
+  background: rgba(60, 40, 20, 0.45);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -545,7 +546,7 @@ main {
   gap: 6px;
   background: var(--accent);
   border: none;
-  color: #1c1b1a;
+  color: #2b1a0e;
   font-weight: 600;
   border-radius: 10px;
   padding: 10px 16px;
