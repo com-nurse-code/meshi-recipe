@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>レシピ検索</title>
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="レシピ検索">
+<meta name="theme-color" content="#ffffff">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="app-header">
+  <button id="addHomeBtn" class="add-home-btn" type="button">📲 ホームに追加</button>
+  <h1>🍳 レシピ検索</h1>
+  <p class="subtitle">食材・調理法・料理タイプを選ぶだけ</p>
+  <nav class="view-toggle">
+    <button id="viewSearchBtn" class="toggle-btn active">🔍 検索</button>
+    <button id="viewHistoryBtn" class="toggle-btn">🕘 保存履歴<span id="historyCount" class="count-badge"></span></button>
+  </nav>
+</header>
+
+<main>
+  <section id="searchView">
+    <section class="filter-panel">
+
+      <div class="filter-group name-search-group">
+        <h2>料理名で検索</h2>
+        <input type="text" id="nameSearchInput" class="name-search-input" placeholder="例: 肉じゃが、カレー など">
+        <div class="match-checkbox-row" id="nameMatchModeRow">
+          <label class="match-checkbox"><input type="radio" name="nameMatchMode" value="contains" checked> 部分一致</label>
+          <label class="match-checkbox"><input type="radio" name="nameMatchMode" value="prefix"> 前方一致</label>
+          <label class="match-checkbox"><input type="radio" name="nameMatchMode" value="suffix"> 後方一致</label>
+          <label class="match-checkbox"><input type="radio" name="nameMatchMode" value="exact"> 完全一致</label>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <h2>料理タイプ</h2>
+        <div class="chip-row" id="dishTypeChips"></div>
+      </div>
+
+      <div class="filter-group">
+        <h2>調理法</h2>
+        <div class="chip-row" id="cookingMethodChips"></div>
+      </div>
+
+      <div class="filter-group">
+        <div class="filter-group-header">
+          <h2>食材</h2>
+          <div class="match-mode-toggle" id="matchModeToggle">
+            <button class="mode-btn active" data-mode="any">部分一致(含む)</button>
+            <button class="mode-btn" data-mode="all">完全一致(それだけ)</button>
+          </div>
+        </div>
+        <div id="ingredientCategories"></div>
+      </div>
+
+      <button id="clearFiltersBtn" class="clear-btn">条件をクリア</button>
+    </section>
+
+    <section class="results-panel">
+      <div class="results-header">
+        <h2>レシピ一覧</h2>
+        <span id="resultCount" class="result-count"></span>
+      </div>
+      <div id="recipeGrid" class="recipe-grid"></div>
+    </section>
+  </section>
+
+  <section id="historyView" class="hidden">
+    <div class="results-header">
+      <h2>保存履歴</h2>
+      <span id="historyEmptyHint" class="result-count"></span>
+    </div>
+    <div id="historyList" class="recipe-grid"></div>
+  </section>
+</main>
+
+<div id="detailOverlay" class="overlay hidden">
+  <div class="detail-card">
+    <button id="closeDetailBtn" class="close-btn">✕</button>
+    <div id="detailContent"></div>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+<div id="addHomeOverlay" class="overlay hidden">
+  <div class="detail-card">
+    <button id="addHomeClose" class="close-btn" type="button">✕</button>
+    <h2 class="detail-title">ホーム画面に追加</h2>
+    <ol class="step-list">
+      <li>Safari で開く(iPhone は Safari から)</li>
+      <li>画面下の <b>共有ボタン(□から↑)</b> をタップ</li>
+      <li><b>「ホーム画面に追加」</b> を選ぶ</li>
+      <li>右上の <b>「追加」</b> をタップ</li>
+    </ol>
+    <button id="addHomeClose2" class="save-btn" type="button">閉じる</button>
+  </div>
+</div>
+<script>
+(function(){
+  var deferred=null, btn=document.getElementById('addHomeBtn'), ov=document.getElementById('addHomeOverlay');
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;});
+  if(window.navigator.standalone||matchMedia('(display-mode: standalone)').matches){btn.style.display='none';}
+  btn.addEventListener('click',function(){
+    if(deferred){deferred.prompt();deferred=null;}else{ov.classList.remove('hidden');}
+  });
+  function close(){ov.classList.add('hidden');}
+  document.getElementById('addHomeClose').addEventListener('click',close);
+  document.getElementById('addHomeClose2').addEventListener('click',close);
+  ov.addEventListener('click',function(e){if(e.target===ov)close();});
+})();
+</script>
+</body>
+</html>
