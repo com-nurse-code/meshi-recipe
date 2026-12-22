@@ -4,11 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>レシピ検索</title>
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="レシピ検索">
+<meta name="theme-color" content="#ffffff">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
 <header class="app-header">
+  <button id="addHomeBtn" class="add-home-btn" type="button">📲 ホームに追加</button>
   <h1>🍳 レシピ検索</h1>
   <p class="subtitle">食材・調理法・料理タイプを選ぶだけ</p>
   <nav class="view-toggle">
@@ -82,5 +87,32 @@
 </div>
 
 <script src="js/app.js"></script>
+<div id="addHomeOverlay" class="overlay hidden">
+  <div class="detail-card">
+    <button id="addHomeClose" class="close-btn" type="button">✕</button>
+    <h2 class="detail-title">ホーム画面に追加</h2>
+    <ol class="step-list">
+      <li>Safari で開く(iPhone は Safari から)</li>
+      <li>画面下の <b>共有ボタン(□から↑)</b> をタップ</li>
+      <li><b>「ホーム画面に追加」</b> を選ぶ</li>
+      <li>右上の <b>「追加」</b> をタップ</li>
+    </ol>
+    <button id="addHomeClose2" class="save-btn" type="button">閉じる</button>
+  </div>
+</div>
+<script>
+(function(){
+  var deferred=null, btn=document.getElementById('addHomeBtn'), ov=document.getElementById('addHomeOverlay');
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;});
+  if(window.navigator.standalone||matchMedia('(display-mode: standalone)').matches){btn.style.display='none';}
+  btn.addEventListener('click',function(){
+    if(deferred){deferred.prompt();deferred=null;}else{ov.classList.remove('hidden');}
+  });
+  function close(){ov.classList.add('hidden');}
+  document.getElementById('addHomeClose').addEventListener('click',close);
+  document.getElementById('addHomeClose2').addEventListener('click',close);
+  ov.addEventListener('click',function(e){if(e.target===ov)close();});
+})();
+</script>
 </body>
 </html>
